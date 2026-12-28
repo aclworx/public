@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACL Worx — Custom Designs | Handcrafted Leather &amp; Apparel</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter & Oswald (rugged display accent) from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Oswald', 'sans-serif'],
+          },
+          colors: {
+            charcoal: {
+              950: '#0b0c0e',
+              900: '#121417',
+              850: '#171a1f',
+              800: '#1e2229',
+              700: '#2a303a',
+            },
+            leather: {
+              300: '#d4a373',
+              400: '#b87d4b',
+              500: '#9c5f32',
+              600: '#7f4722',
+              700: '#5e3216',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Subtle background grain/texture for a rugged craftsman feel */
+    .bg-grain {
+      background-color: #121417;
+      background-image:
+        radial-gradient(rgba(184, 125, 75, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    /* Subtle stitched border accent */
+    .stitch-border {
+      border: 1px dashed rgba(212, 163, 115, 0.35);
+    }
+
+    /* Custom scrollbar for dark theme */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0c0e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a303a;
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9c5f32;
+    }
+  </style>
+</head>
+<body class="bg-grain text-slate-100 font-sans antialiased selection:bg-amber-600 selection:text-white overflow-x-hidden">
+
+  <!-- ==================== CONFIGURATION NOTE ====================
+       To receive orders at your real email address, scroll to the
+       <script> section near the bottom of this file and replace:
+         const OWNER_EMAIL = 'orders@aclworx.com';
+       with your own email address.
+
+       To display your real photos instead of the styled placeholders,
+       save your images (converted from .heic to .jpg/.png for browser
+       compatibility) in the same folder as this HTML file using the
+       filenames listed on each card (e.g., IMG_0143.jpg, Logo.png).
+  ============================================================== -->
+
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <header class="sticky top-0 z-50 w-full bg-charcoal-950/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Brand Logo Mark + Text (Styled to echo the ACL Worx logo) -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <!-- Minimalist Inline SVG Logo Mark echoing the swooping 'A' + 'CL' -->
+          <div class="flex items-center justify-center w-11 h-11 rounded-lg bg-white text-charcoal-950 shadow-lg shadow-black/40 border border-leather-300/40 group-hover:bg-amber-50 transition-colors">
+            <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M8 50C18 32 30 16 42 12C35 19 26 30 22 38" stroke="#0b0c0e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M22 33C31 27 42 22 52 20" stroke="#9c5f32" stroke-width="3" stroke-linecap="round"/>
+              <text x="31" y="45" fill="#0b0c0e" font-family="Georgia, serif" font-weight="700" font-size="22">CL</text>
+              <rect x="14" y="50" width="40" height="4" rx="1" fill="#0b0c0e"/>
+            </svg>
+          </div>
+          <div class="flex flex-col leading-tight">
+            <span class="font-display text-xl sm:text-2xl tracking-wider text-white font-bold uppercase">
+              ACL Worx
+            </span>
+            <span class="text-[10px] sm:text-[11px] tracking-[0.22em] text-leather-300 uppercase border-t border-white/15 pt-0.5">
+              Custom Designs
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-2 lg:gap-4">
+          <a href="#leather-wallets" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-amber-400 hover:bg-white/5 transition-colors">
+            Leather Wallets
+          </a>
+          <a href="#custom-tshirts" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-amber-400 hover:bg-white/5 transition-colors">
+            Custom T-Shirts
+          </a>
+          <a href="#order-section" data-tab-target="leather" class="order-nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-200 hover:text-amber-400 hover:bg-white/5 transition-colors">
+            Order Leather
+          </a>
+          <a href="#order-section" data-tab-target="tshirt" class="order-nav-link ml-1 px-4 py-2.5 rounded-lg text-sm font-semibold bg-amber-600 text-white hover:bg-amber-500 shadow-lg shadow-amber-900/30 transition-all">
+            Order T-Shirt
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          class="md:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-slate-200 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-amber-500"
+          aria-expanded="false"
+          aria-label="Toggle navigation menu"
+        >
+          <svg id="icon-menu" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal-900 border-b border-white/10 px-4 pt-2 pb-4 space-y-2">
+      <a href="#leather-wallets" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-white/5 hover:text-amber-400">
+        Leather Wallets
+      </a>
+      <a href="#custom-tshirts" class="mobile-nav-link block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-white/5 hover:text-amber-400">
+        Custom T-Shirts
+      </a>
+      <a href="#order-section" data-tab-target="leather" class="mobile-nav-link order-nav-link block px-4 py-3 rounded-lg text-base font-medium text-slate-200 hover:bg-white/5 hover:text-amber-400">
+        Order Leather
+      </a>
+      <a href="#order-section" data-tab-target="tshirt" class="mobile-nav-link order-nav-link block px-4 py-3 rounded-lg text-base font-semibold bg-amber-600 text-white text-center hover:bg-amber-500">
+        Order T-Shirt
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="relative overflow-hidden border-b border-white/10">
+    <!-- Decorative background glows -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-amber-700/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 right-0 w-96 h-96 rounded-full bg-leather-600/15 blur-3xl"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal-800/90 border border-leather-400/30 text-leather-300 text-xs font-semibold uppercase tracking-widest mb-6">
+          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          Handmade in Small Batches &bull; Made to Order
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight text-white leading-[1.05]">
+          Handcrafted Leather &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-leather-300 to-amber-500">Custom Apparel</span>
+        </h1>
+
+        <p class="mt-6 text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl">
+          Built to last. Designed for you. Made to order by ACL Worx.
+        </p>
+
+        <div class="mt-9 flex flex-col sm:flex-row gap-4">
+          <a href="#leather-wallets" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-base shadow-xl shadow-amber-950/50 transition-all hover:-translate-y-0.5">
+            Explore Leather Wallets
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </a>
+          <a href="#custom-tshirts" class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 text-white font-semibold text-base border border-white/15 hover:border-leather-400/50 transition-all hover:-translate-y-0.5">
+            Explore T-Shirt Designs
+          </a>
+        </div>
+
+        <!-- Subtle craftsman highlights -->
+        <div class="mt-12 pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-3 gap-6 text-sm">
+          <div>
+            <p class="font-display text-2xl text-white uppercase tracking-wide">Full-Grain</p>
+            <p class="text-slate-400 mt-0.5">Hand-cut &amp; waxed-thread stitched leather</p>
+          </div>
+          <div>
+            <p class="font-display text-2xl text-white uppercase tracking-wide">Custom Fit</p>
+            <p class="text-slate-400 mt-0.5">Your choice of color, thread &amp; hardware</p>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <p class="font-display text-2xl text-white uppercase tracking-wide">Direct Order</p>
+            <p class="text-slate-400 mt-0.5">Send exact specs straight to our shop email</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 1: HANDCRAFTED LEATHER WALLETS ==================== -->
+  <section id="leather-wallets" class="py-20 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div>
+        <span class="text-amber-500 text-xs font-bold uppercase tracking-[0.25em]">Section 01</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-white mt-2">
+          Handcrafted Leather Wallets
+        </h2>
+        <p class="text-slate-400 mt-3 max-w-2xl text-base sm:text-lg">
+          Every wallet is cut, punched, dyed, and hand-stitched for everyday durability. Built to develop a rich patina over years of hard use.
+        </p>
+      </div>
+      <a href="#order-section" data-tab-target="leather" class="order-nav-link shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber-600/15 hover:bg-amber-600 text-amber-400 hover:text-white border border-amber-500/40 font-semibold transition-all">
+        Order a Custom Wallet
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Responsive Wallet Gallery Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+
+      <!-- Card 1: Belt-Loop Snap Wallet -->
+      <article class="group bg-charcoal-850 rounded-2xl overflow-hidden border border-white/10 hover:border-leather-400/50 transition-all shadow-xl flex flex-col">
+        <div class="relative aspect-[4/3] bg-gradient-to-br from-charcoal-800 via-leather-700/40 to-charcoal-950 flex items-center justify-center p-6 overflow-hidden">
+          <!-- Custom SVG Illustration Preview -->
+          <div class="w-full h-full rounded-xl stitch-border bg-charcoal-900/60 flex flex-col items-center justify-center p-4 group-hover:scale-[1.02] transition-transform">
+            <svg class="w-36 h-24 text-leather-400 drop-shadow-lg" viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="18" width="164" height="74" rx="14" fill="#6b3818" stroke="#e5c158" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <rect x="18" y="30" width="16" height="50" rx="7" fill="#121417" stroke="#e5c158" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="146" y="30" width="16" height="50" rx="7" fill="#121417" stroke="#e5c158" stroke-width="2" stroke-dasharray="4 3"/>
+              <path d="M44 18 H136 V50 C136 56 131 61 125 61 H55 C49 61 44 56 44 50 V18 Z" fill="#7c421d" stroke="#d4a373" stroke-width="1.5"/>
+              <circle cx="66" cy="46" r="6" fill="#d4af37" stroke="#5e3216" stroke-width="1.5"/>
+              <circle cx="114" cy="46" r="6" fill="#d4af37" stroke="#5e3216" stroke-width="1.5"/>
+            </svg>
+            <img src="/images/wallet/IMG_0143.jpeg" alt="Belt-Loop Snap Wallet" class="mt-3 w-28 h-auto rounded-md shadow-lg shadow-black/40 border border-white/10" />
+            <span class="mt-3 text-[11px] font-mono text-leather-300/90 bg-charcoal-950/80 px-2.5 py-1 rounded border border-white/10">
+              Belt-Loop Snap Wallet in Brown Leather with Yellow Thread
+            </span>
+          </div>
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-charcoal-950/85 text-amber-400 text-[11px] font-semibold uppercase tracking-wider border border-amber-500/30">
+            Hands-Free Carry
+          </span>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="font-display text-2xl font-bold text-white uppercase tracking-wide">
+            Belt-Loop Snap Wallet
+          </h3>
+          <p class="mt-2.5 text-slate-300 text-sm leading-relaxed flex-1">
+            Rugged full-grain brown leather with heavy-duty yellow waxed stitching, dual brass snap closures, and integrated belt slots for secure hands-free carry.
+          </p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs text-leather-300 font-medium">Yellow Thread &bull; Dual Brass Snaps</span>
+            <button type="button" data-select-wallet="Belt-Loop Snap Wallet" class="quick-order-wallet text-xs font-semibold text-amber-400 hover:text-amber-300 uppercase tracking-wider">
+              Order This Style &rarr;
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Minimalist Angled Card Sleeve -->
+      <article class="group bg-charcoal-850 rounded-2xl overflow-hidden border border-white/10 hover:border-leather-400/50 transition-all shadow-xl flex flex-col">
+        <div class="relative aspect-[4/3] bg-gradient-to-br from-charcoal-800 via-stone-900 to-charcoal-950 flex items-center justify-center p-6 overflow-hidden">
+          <div class="w-full h-full rounded-xl stitch-border bg-charcoal-900/60 flex flex-col items-center justify-center p-4 group-hover:scale-[1.02] transition-transform">
+            <svg class="w-36 h-24 drop-shadow-lg" viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="28" y="16" width="124" height="78" rx="10" fill="#2d201a" stroke="#c06147" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <path d="M28 52 L106 16 H142 C148 16 152 20 152 26 V84 C152 90 148 94 142 94 H38 C32 94 28 90 28 84 V52 Z" fill="#3a2820" stroke="#c06147" stroke-width="2" stroke-dasharray="4 3"/>
+              <path d="M36 48 L96 20" stroke="#d4a373" stroke-width="1.5" opacity="0.5"/>
+            </svg>
+            <img src="/images/wallet/IMG_0117.jpeg" alt="Belt-Loop Snap Wallet" class="mt-3 w-28 h-auto rounded-md shadow-lg shadow-black/40 border border-white/10" />
+            <span class="mt-3 text-[11px] font-mono text-leather-300/90 bg-charcoal-950/80 px-2.5 py-1 rounded border border-white/10">
+              Minimalist Angled Card Sleeve in Dark Brown Leather with Rust Thread
+            </span>
+          </div>
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-charcoal-950/85 text-amber-400 text-[11px] font-semibold uppercase tracking-wider border border-amber-500/30">
+            Slim Profile
+          </span>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="font-display text-2xl font-bold text-white uppercase tracking-wide">
+            Minimalist Angled Card Sleeve
+          </h3>
+          <p class="mt-2.5 text-slate-300 text-sm leading-relaxed flex-1">
+            Slim dark brown leather cardholder with diagonal quick-access pocket and contrast rust stitching. Fits cards and folded cash comfortably.
+          </p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs text-leather-300 font-medium">Rust Thread &bull; Quick Access</span>
+            <button type="button" data-select-wallet="Minimalist Angled Card Sleeve" class="quick-order-wallet text-xs font-semibold text-amber-400 hover:text-amber-300 uppercase tracking-wider">
+              Order This Style &rarr;
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Stamped Antler Snap Cardholder -->
+      <article class="group bg-charcoal-850 rounded-2xl overflow-hidden border border-white/10 hover:border-leather-400/50 transition-all shadow-xl flex flex-col">
+        <div class="relative aspect-[4/3] bg-gradient-to-br from-charcoal-800 via-amber-950/50 to-charcoal-950 flex items-center justify-center p-6 overflow-hidden">
+          <div class="w-full h-full rounded-xl stitch-border bg-charcoal-900/60 flex flex-col items-center justify-center p-4 group-hover:scale-[1.02] transition-transform">
+            <svg class="w-32 h-24 drop-shadow-lg" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="28" y="10" width="84" height="100" rx="10" fill="#8b4d2a" stroke="#c06147" stroke-width="2.5" stroke-dasharray="4 3"/>
+              <path d="M58 10 H102 V38 C102 43 98 46 93 46 H67 C62 46 58 43 58 38 V10 Z" fill="#3a2820" stroke="#1f1713" stroke-width="1.5"/>
+              <circle cx="80" cy="28" r="6" fill="#6b7280" stroke="#1f2937" stroke-width="1.5"/>
+              <circle cx="102" cy="54" r="3.5" fill="#d4af37"/>
+              <!-- Embossed Antler Motif -->
+              <path d="M70 86 C60 80 54 72 55 62 M70 86 C80 80 86 72 85 62 M61 73 L52 69 M79 73 L88 69" stroke="#4d2611" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <img src="/images/wallet/IMG_0306.jpeg" alt="Belt-Loop Snap Wallet" class="mt-3 w-28 h-auto rounded-md shadow-lg shadow-black/40 border border-white/10" />
+            <span class="mt-3 text-[11px] font-mono text-leather-300/90 bg-charcoal-950/80 px-2.5 py-1 rounded border border-white/10">
+              Stamped Antler Snap Cardholder in Chestnut Leather with Gunmetal Hardware
+            </span>
+          </div>
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-charcoal-950/85 text-amber-400 text-[11px] font-semibold uppercase tracking-wider border border-amber-500/30">
+            Custom Stamped
+          </span>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="font-display text-2xl font-bold text-white uppercase tracking-wide">
+            Stamped Antler Snap Cardholder
+          </h3>
+          <p class="mt-2.5 text-slate-300 text-sm leading-relaxed flex-1">
+            Distressed saddle leather featuring custom embossed antler artwork, antique brass rivet, and a dark contrasting snap flap.
+          </p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs text-leather-300 font-medium">Antler Emboss &bull; Contrast Flap</span>
+            <button type="button" data-select-wallet="Stamped Antler Snap Cardholder" class="quick-order-wallet text-xs font-semibold text-amber-400 hover:text-amber-300 uppercase tracking-wider">
+              Order This Style &rarr;
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4: Classic Snap Bifold Wallet -->
+      <article class="group bg-charcoal-850 rounded-2xl overflow-hidden border border-white/10 hover:border-leather-400/50 transition-all shadow-xl flex flex-col">
+        <div class="relative aspect-[4/3] bg-gradient-to-br from-charcoal-800 via-leather-700/30 to-charcoal-950 flex items-center justify-center p-6 overflow-hidden">
+          <div class="w-full h-full rounded-xl stitch-border bg-charcoal-900/60 flex flex-col items-center justify-center p-4 group-hover:scale-[1.02] transition-transform">
+            <svg class="w-36 h-24 drop-shadow-lg" viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="18" width="66" height="74" rx="8" fill="#462b1c" stroke="#1e2229" stroke-width="2" stroke-dasharray="4 3"/>
+              <circle cx="53" cy="70" r="6" fill="#d4af37" stroke="#2c190f" stroke-width="1.5"/>
+              <rect x="94" y="18" width="66" height="74" rx="8" fill="#8b4d2a" stroke="#1e2229" stroke-width="2" stroke-dasharray="4 3"/>
+              <circle cx="127" cy="70" r="6" fill="#71717a" stroke="#1f2937" stroke-width="1.5"/>
+            </svg>
+            <img src="/images/wallet/IMG_0671.jpeg" alt="Belt-Loop Snap Wallet" class="mt-3 w-28 h-auto rounded-md shadow-lg shadow-black/40 border border-white/10" />
+            <span class="mt-3 text-[11px] font-mono text-leather-300/90 bg-charcoal-950/80 px-2.5 py-1 rounded border border-white/10">
+              Classic Snap Bifold Wallet in Espresso Leather with Antique Brass Hardware
+            </span>
+          </div>
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-charcoal-950/85 text-amber-400 text-[11px] font-semibold uppercase tracking-wider border border-amber-500/30">
+            Best Seller
+          </span>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="font-display text-2xl font-bold text-white uppercase tracking-wide">
+            Classic Snap Bifold Wallet
+          </h3>
+          <p class="mt-2.5 text-slate-300 text-sm leading-relaxed flex-1">
+            Hand-stitched full-grain bifold available in dark espresso or warm chestnut, with secure inner card pockets, full-length cash compartment, and antique brass or gunmetal snap closure.
+          </p>
+          <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between">
+            <span class="text-xs text-leather-300 font-medium">Espresso / Chestnut &bull; Full Cash Slot</span>
+            <button type="button" data-select-wallet="Classic Snap Bifold" class="quick-order-wallet text-xs font-semibold text-amber-400 hover:text-amber-300 uppercase tracking-wider">
+              Order This Style &rarr;
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 5: Assorted Custom Builds -->
+      <article class="group bg-charcoal-850 rounded-2xl overflow-hidden border border-white/10 hover:border-leather-400/50 transition-all shadow-xl flex flex-col md:col-span-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 h-full">
+          <div class="relative min-h-[220px] bg-gradient-to-br from-charcoal-800 via-red-950/35 to-charcoal-950 flex items-center justify-center p-6">
+            <div class="w-full h-full rounded-xl stitch-border bg-charcoal-900/60 flex flex-col items-center justify-center p-4 group-hover:scale-[1.02] transition-transform">
+              <div class="flex items-center gap-3">
+                <span class="w-10 h-14 rounded-md bg-amber-800 border border-yellow-400/70 shadow-md -rotate-6"></span>
+                <span class="w-10 h-14 rounded-md bg-stone-800 border border-orange-500/70 shadow-md"></span>
+                <span class="w-10 h-14 rounded-md bg-red-900 border border-amber-200/70 shadow-md rotate-6"></span>
+              </div>
+            <img src="/images/wallet/IMG_0274.jpeg" alt="Belt-Loop Snap Wallet" class="mt-3 w-28 h-auto rounded-md shadow-lg shadow-black/40 border border-white/10" />           
+              <span class="mt-4 text-[11px] font-mono text-leather-300/90 bg-charcoal-950/80 px-2.5 py-1 rounded border border-white/10 text-center">
+                Assorted custom builds with multi-tone leather, custom thread colors, and hardware finishes. Your design, your choice.
+              </span>
+            </div>
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-charcoal-950/85 text-amber-400 text-[11px] font-semibold uppercase tracking-wider border border-amber-500/30">
+              Fully Custom
+            </span>
+          </div>
+          <div class="p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display text-2xl font-bold text-white uppercase tracking-wide">
+                Assorted Custom Builds
+              </h3>
+              <p class="mt-2.5 text-slate-300 text-sm leading-relaxed">
+                Multi-tone and two-tone leather designs available with custom thread colors (yellow, rust, black, natural) and hardware finishes (brass, antique bronze, gunmetal). Tell us your exact layout, initials, or artwork idea.
+              </p>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-charcoal-800 text-xs text-slate-300 border border-white/10">Two-Tone Leather</span>
+                <span class="px-2.5 py-1 rounded-full bg-charcoal-800 text-xs text-slate-300 border border-white/10">Custom Thread</span>
+                <span class="px-2.5 py-1 rounded-full bg-charcoal-800 text-xs text-slate-300 border border-white/10">Initials &amp; Stamps</span>
+              </div>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+              <span class="text-xs text-leather-300 font-medium">Built to your specs</span>
+              <button type="button" data-select-wallet="Custom / Other" class="quick-order-wallet text-xs font-semibold text-amber-400 hover:text-amber-300 uppercase tracking-wider">
+                Start Custom Build &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: CUSTOM T-SHIRT DESIGNS ==================== -->
+  <section id="custom-tshirts" class="py-20 sm:py-24 bg-charcoal-950/60 border-y border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-amber-500 text-xs font-bold uppercase tracking-[0.25em]">Section 02</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-white mt-2">
+            Custom T-Shirt Designs
+          </h2>
+          <p class="text-slate-400 mt-3 max-w-2xl text-base sm:text-lg">
+            Original graphics pressed and printed on durable, comfortable tees. Perfect for everyday wear, gym sessions, small businesses, and one-off custom gifts.
+          </p>
+        </div>
+        <a href="#order-section" data-tab-target="tshirt" class="order-nav-link shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-amber-600/15 hover:bg-amber-600 text-amber-400 hover:text-white border border-amber-500/40 font-semibold transition-all">
+          Order a Custom T-Shirt
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+
+        <!-- Tee Card 1: Custom Graphic Tees -->
+        <article class="group bg-charcoal-850 rounded-2xl overflow-hidden border border-white/10 hover:border-amber-500/40 transition-all shadow-xl flex flex-col">
+          <div class="relative aspect-[4/3] bg-gradient-to-br from-charcoal-800 to-charcoal-950 flex items-center justify-center p-6">
+            <div class="w-full h-full rounded-xl stitch-border bg-charcoal-900/60 flex flex-col items-center justify-center p-4 group-hover:scale-[1.02] transition-transform">
+        <img src="/images/shirts/IMG_0866.jpeg" alt="Belt-Loop Snap Wallet" class="mt-3 w-auto h-auto rounded-md shadow-lg shadow-black/40 border border-white/10" />
+              <span class="mt-3 text-[11px] font-mono text-slate-400 bg-charcoal-950/80 px-2.5 py-1 rounded border border-white/10">
+               Order on Redbubble Store here: <a href="https://www.redbubble.com/people/Andylawrence22/shop?asc=u" target="_blank" class="text-amber-400 hover:text-amber-300 underline">ACL Worx Redbubble</a>
+              </span>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <h3 class="font-display text-2xl font-bold text-white uppercase tracking-wide">
+              Custom Graphic Tees
+            </h3>
+            <p class="mt-2.5 text-slate-300 text-sm leading-relaxed flex-1">
+              Bold, original artwork pressed or printed on high-quality cotton and tri-blend shirts.
+            </p>
+            <div class="mt-5 pt-4 border-t border-white/10">
+              <button type="button" data-select-tee="Custom Graphic Tee" class="quick-order-tee text-xs font-semibold text-amber-400 hover:text-amber-300 uppercase tracking-wider">
+                Order: <a href="https://www.redbubble.com/people/Andylawrence22/shop?asc=u" target="_blank" class="text-amber-400 hover:text-amber-300 underline">ACL Worx Redbubble</a>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tee Card 2: Apparel & Gym Wear -->
+        <article class="group bg-charcoal-850 rounded-2xl overflow-hidden border border-white/10 hover:border-amber-500/40 transition-all shadow-xl flex flex-col">
+          <div class="relative aspect-[4/3] bg-gradient-to-br from-charcoal-800 to-charcoal-950 flex items-center justify-center p-6">
+            <div class="w-full h-full rounded-xl stitch-border bg-charcoal-900/60 flex flex-col items-center justify-center p-4 group-hover:scale-[1.02] transition-transform">
+        <img src="/images/shirts/IMG_0863.jpeg" alt="Belt-Loop Snap Wallet" class="mt-3 w-auto h-auto rounded-md shadow-lg shadow-black/40 border border-white/10" />
+              <span class="mt-3 text-[11px] font-mono text-slate-400 bg-charcoal-950/80 px-2.5 py-1 rounded border border-white/10">
+                Order on Redbubble Store here: <a href="https://www.redbubble.com/people/Andylawrence22/shop?asc=u" target="_blank" class="text-amber-400 hover:text-amber-300 underline">ACL Worx Redbubble</a>
+              </span>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <h3 class="font-display text-2xl font-bold text-white uppercase tracking-wide">
+              Apparel &amp; Gym Wear
+            </h3>
+            <p class="mt-2.5 text-slate-300 text-sm leading-relaxed flex-1">
+              Durable athletic and everyday fits with skull, emblem, and custom text designs.
+            </p>
+            <div class="mt-5 pt-4 border-t border-white/10">
+              <button type="button" data-select-tee="Apparel & Gym Wear Design" class="quick-order-tee text-xs font-semibold text-amber-400 hover:text-amber-300 uppercase tracking-wider">
+                Order: <a href="https://www.redbubble.com/people/Andylawrence22/shop?asc=u" target="_blank" class="text-amber-400 hover:text-amber-300 underline">ACL Worx Redbubble</a>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tee Card 3: One-of-One Custom Orders -->
+        <article class="group bg-charcoal-850 rounded-2xl overflow-hidden border border-white/10 hover:border-amber-500/40 transition-all shadow-xl flex flex-col">
+          <div class="relative aspect-[4/3] bg-gradient-to-br from-charcoal-800 to-charcoal-950 flex items-center justify-center p-6">
+            <div class="w-full h-full rounded-xl stitch-border bg-charcoal-900/60 flex flex-col items-center justify-center p-4 group-hover:scale-[1.02] transition-transform">
+        <img src="/images/shirts/IMG_0900.jpeg" alt="Belt-Loop Snap Wallet" class="mt-3 w-auto h-auto rounded-md shadow-lg shadow-black/40 border border-white/10" />
+              <span class="mt-3 text-[11px] font-mono text-slate-400 bg-charcoal-950/80 px-2.5 py-1 rounded border border-white/10">
+                Order on Redbubble Store here: <a href="https://www.redbubble.com/people/Andylawrence22/shop?asc=u" target="_blank" class="text-amber-400 hover:text-amber-300 underline">ACL Worx Redbubble</a>
+              </span>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <h3 class="font-display text-2xl font-bold text-white uppercase tracking-wide">
+              One-of-One Custom Orders
+            </h3>
+            <p class="mt-2.5 text-slate-300 text-sm leading-relaxed flex-1">
+              Bring your own idea, logo, or color scheme for a custom-designed shirt.
+            </p>
+            <div class="mt-5 pt-4 border-t border-white/10">
+              <button type="button" data-select-tee="Custom Idea / One-of-One" class="quick-order-tee text-xs font-semibold text-amber-400 hover:text-amber-300 uppercase tracking-wider">
+                Order: <a href="https://www.redbubble.com/people/Andylawrence22/shop?asc=u" target="_blank" class="text-amber-400 hover:text-amber-300 underline">ACL Worx Redbubble</a>
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: CUSTOM ORDER FORMS ==================== -->
+  <section id="order-section" class="py-20 sm:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="text-amber-500 text-xs font-bold uppercase tracking-[0.25em]">Section 03</span>
+      <h2 class="font-display text-3xl sm:text-5xl font-bold uppercase text-white mt-2">
+        Place a Custom Order
+      </h2>
+      <p class="text-slate-400 mt-3 max-w-2xl mx-auto text-base sm:text-lg">
+        Choose your item type below, fill in your custom specifications, and hit send. Your email app will open pre-filled with every detail ready for ACL Worx.
+      </p>
+    </div>
+
+    <!-- Tab Switcher -->
+    <div class="flex p-1.5 rounded-2xl bg-charcoal-950 border border-white/10 max-w-md mx-auto mb-8">
+      <button
+        type="button"
+        id="tab-leather"
+        class="flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all bg-amber-600 text-white shadow-lg"
+      >
+        Leather Wallet Order
+      </button>
+      <button
+        type="button"
+        id="tab-tshirt"
+        class="flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:text-white"
+      >
+        Custom T-Shirt Order
+      </button>
+    </div>
+
+    <!-- FORM CONTAINER -->
+    <div class="bg-charcoal-850 rounded-3xl border border-white/10 p-6 sm:p-10 shadow-2xl">
+
+      <!-- ===== LEATHER WALLET ORDER FORM ===== -->
+      <form id="leather-order-form" class="space-y-6">
+        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+          <div>
+            <h3 class="font-display text-2xl font-bold text-white uppercase tracking-wide">
+              Leather Wallet Specifications
+            </h3>
+            <p class="text-xs text-slate-400 mt-1">All orders are addressed to <span class="text-leather-300 font-mono">orders@aclworx.com</span></p>
+          </div>
+          <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-amber-600/15 text-amber-400 text-xs font-semibold border border-amber-500/30">
+            Handcrafted
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="lw-name" class="block text-sm font-medium text-slate-200 mb-1.5">Customer Name <span class="text-amber-500">*</span></label>
+            <input type="text" id="lw-name" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-charcoal-950 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+          </div>
+          <div>
+            <label for="lw-email" class="block text-sm font-medium text-slate-200 mb-1.5">Email Address <span class="text-amber-500">*</span></label>
+            <input type="email" id="lw-email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-charcoal-950 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+          </div>
+          <div>
+            <label for="lw-phone" class="block text-sm font-medium text-slate-200 mb-1.5">Phone <span class="text-slate-500 text-xs">(optional)</span></label>
+            <input type="tel" id="lw-phone" placeholder="(555) 123-4567" class="w-full px-4 py-3 rounded-xl bg-charcoal-950 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+          </div>
+          <div>
+            <label for="lw-qty" class="block text-sm font-medium text-slate-200 mb-1.5">Quantity <span class="text-amber-500">*</span></label>
+            <input type="number" id="lw-qty" min="1" value="1" required class="w-full px-4 py-3 rounded-xl bg-charcoal-950 border border-white/15 text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="lw-style" class="block text-sm font-medium text-slate-200 mb-1.5">Wallet Style</label>
+            <select id="lw-style" class="w-full px-4 py-3 rounded-xl bg-charcoal-950 border border-white/15 text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+              <option value="Belt-Loop Snap Wallet">Belt-Loop Snap Wallet</option>
+              <option value="Minimalist Angled Card Sleeve">Minimalist Angled Card Sleeve</option>
+              <option value="Stamped Antler Snap Cardholder">Stamped Antler Snap Cardholder</option>
+              <option value="Classic Snap Bifold">Classic Snap Bifold</option>
+              <option value="Custom / Other">Custom / Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="lw-color" class="block text-sm font-medium text-slate-200 mb-1.5">Leather Color</label>
+            <select id="lw-color" class="w-full px-4 py-3 rounded-xl bg-charcoal-950 border border-white/15 text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+              <option value="Dark Espresso">Dark Espresso</option>
+              <option value="Warm Chestnut">Warm Chestnut</option>
+              <option value="Saddle Brown">Saddle Brown</option>
+              <option value="Red/Burgundy">Red/Burgundy</option>
+              <option value="Black">Black</option>
+              <option value="Two-Tone Custom">Two-Tone Custom</option>
+            </select>
+          </div>
+          <div>
+            <label for="lw-thread" class="block text-sm font-medium text-slate-200 mb-1.5">Stitching / Thread Color</label>
+            <select id="lw-thread" class="w-full px-4 py-3 rounded-xl bg-charcoal-950 border border-white/15 text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+              <option value="Black">Black</option>
+              <option value="Yellow">Yellow</option>
+              <option value="Rust/Red">Rust/Red</option>
+              <option value="Brown">Brown</option>
+              <option value="Natural/Cream">Natural/Cream</option>
+            </select>
+          </div>
+          <div>
+            <label for="lw-hardware" class="block text-sm font-medium text-slate-200 mb-1.5">Hardware Finish</label>
+            <select id="lw-hardware" class="w-full px-4 py-3 rounded-xl bg-charcoal-950 border border-white/15 text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+              <option value="Antique Brass">Antique Brass</option>
+              <option value="Gunmetal/Black">Gunmetal/Black</option>
+              <option value="Silver/Chrome">Silver/Chrome</option>
+              <option value="N/A">N/A</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="lw-notes" class="block text-sm font-medium text-slate-200 mb-1.5">Custom Stamping / Initials / Notes</label>
+          <textarea id="lw-notes" rows="3" placeholder="e.g., Emboss initials 'J.D.' on lower right corner, belt width is 1.5 inches..." class="w-full px-4 py-3 rounded-xl bg-charcoal-950 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-4 px-6 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-display text-lg uppercase tracking-wider font-bold shadow-xl shadow-amber-950/50 transition-all flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          Send Leather Order via Email
+        </button>
+      </form>
+
+      <!-- ===== CUSTOM T-SHIRT ORDER FORM ===== -->
+      <form id="tshirt-order-form" class="space-y-6 hidden">
+        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+          <div>
+            <h3 class="font-display text-2xl font-bold text-white uppercase tracking-wide">
+              Custom T-Shirt Specifications
+            </h3>
+            <p class="text-xs text-slate-400 mt-1">All orders are addressed to <span class="text-leather-300 font-mono">orders@aclworx.com</span></p>
+          </div>
+          <span class="hidden sm:inline-block px-3 py-1 rounded-full bg-amber-600/15 text-amber-400 text-xs font-semibold border border-amber-500/30">
+            Custom Apparel
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="ts-name" class="block text-sm font-medium text-slate-200 mb-1.5">Customer Name <span class="text-amber-500">*</span></label>
+            <input type="text" id="ts-name" required placeholder="Jane Doe" class="w-full px-4 py-3 rounded-xl bg-charcoal-950 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+          </div>
+          <div>
+            <label for="ts-email" class="block text-sm font-medium text-slate-200 mb-1.5">Email Address <span class="text-amber-500">*</span></label>
+            <input type="email" id="ts-email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-charcoal-950 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+          </div>
+          <div>
+            <label for="ts-phone" class="block text-sm font-medium text-slate-200 mb-1.5">Phone <span class="text-slate-500 text-xs">(optional)</span></label>
+            <input type="tel" id="ts-phone" placeholder="(555) 123-4567" class="w-full px-4 py-3 rounded-xl bg-charcoal-950 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+          </div>
+          <div>
+            <label for="ts-qty" class="block text-sm font-medium text-slate-200 mb-1.5">Quantity <span class="text-amber-500">*</span></label>
+            <input type="number" id="ts-qty" min="1" value="1" required class="w-full px-4 py-3 rounded-xl bg-charcoal-950 border border-white/15 text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+          </div>
+        </div>
+
+        <div>
+          <label for="ts-design" class="block text-sm font-medium text-slate-200 mb-1.5">Design Name / Description <span class="text-amber-500">*</span></label>
+          <input type="text" id="ts-design" required placeholder="e.g., Custom Idea, Gym Skull Graphic, Business Logo Tee..." class="w-full px-4 py-3 rounded-xl bg-charcoal-950 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label for="ts-color" class="block text-sm font-medium text-slate-200 mb-1.5">Shirt Color</label>
+            <select id="ts-color" class="w-full px-4 py-3 rounded-xl bg-charcoal-950 border border-white/15 text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+              <option value="Black">Black</option>
+              <option value="Charcoal">Charcoal</option>
+              <option value="White">White</option>
+              <option value="Heather Gray">Heather Gray</option>
+              <option value="OD Green">OD Green</option>
+              <option value="Navy">Navy</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="ts-size" class="block text-sm font-medium text-slate-200 mb-1.5">Shirt Size</label>
+            <select id="ts-size" class="w-full px-4 py-3 rounded-xl bg-charcoal-950 border border-white/15 text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L" selected>L</option>
+              <option value="XL">XL</option>
+              <option value="2XL">2XL</option>
+              <option value="3XL">3XL</option>
+            </select>
+          </div>
+          <div>
+            <label for="ts-fit" class="block text-sm font-medium text-slate-200 mb-1.5">Fit / Material Preference</label>
+            <select id="ts-fit" class="w-full px-4 py-3 rounded-xl bg-charcoal-950 border border-white/15 text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+              <option value="Standard Cotton">Standard Cotton</option>
+              <option value="Heavyweight">Heavyweight</option>
+              <option value="Athletic/Slim">Athletic/Slim</option>
+              <option value="Tri-Blend">Tri-Blend</option>
+            </select>
+          </div>
+          <div>
+            <label for="ts-placement" class="block text-sm font-medium text-slate-200 mb-1.5">Print Placement</label>
+            <select id="ts-placement" class="w-full px-4 py-3 rounded-xl bg-charcoal-950 border border-white/15 text-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500">
+              <option value="Full Front">Full Front</option>
+              <option value="Left Chest + Back">Left Chest + Back</option>
+              <option value="Back Only">Back Only</option>
+              <option value="Custom">Custom</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="ts-notes" class="block text-sm font-medium text-slate-200 mb-1.5">Additional Notes / Custom Text</label>
+          <textarea id="ts-notes" rows="3" placeholder="Share exact text, color scheme, or let us know if you'll attach a logo in your email..." class="w-full px-4 py-3 rounded-xl bg-charcoal-950 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"></textarea>
+        </div>
+
+        <button type="submit" class="w-full py-4 px-6 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-display text-lg uppercase tracking-wider font-bold shadow-xl shadow-amber-950/50 transition-all flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          Send T-Shirt Order via Email
+        </button>
+      </form>
+
+      <!-- ===== ORDER SUMMARY / FALLBACK CONFIRMATION BOX ===== -->
+      <div id="order-confirmation" class="hidden mt-8 rounded-2xl bg-charcoal-950 border border-emerald-500/40 p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-semibold text-white">Order Summary Ready!</h4>
+              <p class="text-xs text-slate-400">Your email app should open automatically. If not, copy the summary below and email it to <span class="text-amber-400 font-mono" id="conf-email-target">orders@aclworx.com</span>.</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            id="copy-summary-btn"
+            class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-white text-sm font-medium border border-white/15 transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+            Copy Order Summary
+          </button>
+        </div>
+        <pre id="order-summary-preview" class="w-full p-4 rounded-xl bg-charcoal-900 border border-white/10 text-xs sm:text-sm text-slate-200 font-mono whitespace-pre-wrap overflow-x-auto"></pre>
+        <p id="copy-feedback" class="hidden mt-2 text-xs text-emerald-400 font-medium">Copied to clipboard!</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-charcoal-950 border-t border-white/10 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <p>&copy; 2026 ACL Worx &mdash; Custom Designs. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="#leather-wallets" class="hover:text-amber-400 transition-colors">Leather Wallets</a>
+        <a href="#custom-tshirts" class="hover:text-amber-400 transition-colors">Custom T-Shirts</a>
+        <a href="mailto:orders@aclworx.com" class="text-leather-300 hover:text-amber-400 transition-colors font-medium">
+          orders@aclworx.com
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /**
+     * OWNER CONFIGURATION:
+     * Replace 'orders@aclworx.com' below with your actual email address
+     * where you want to receive custom wallet and T-shirt orders.
+     */
+    const OWNER_EMAIL = 'alawrence.ny@gmail.com';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Update displayed email target in confirmation box
+      const confEmailTarget = document.getElementById('conf-email-target');
+      if (confEmailTarget) confEmailTarget.textContent = OWNER_EMAIL;
+
+      // Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconMenu = document.getElementById('icon-menu');
+      const iconClose = document.getElementById('icon-close');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !isHidden);
+        iconMenu.classList.toggle('hidden', isHidden);
+        iconClose.classList.toggle('hidden', !isHidden);
+        mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          iconMenu.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Order Form Tab Switching
+      const tabLeather = document.getElementById('tab-leather');
+      const tabTshirt = document.getElementById('tab-tshirt');
+      const formLeather = document.getElementById('leather-order-form');
+      const formTshirt = document.getElementById('tshirt-order-form');
+      const orderConfirmation = document.getElementById('order-confirmation');
+      const orderSummaryPreview = document.getElementById('order-summary-preview');
+      const copyFeedback = document.getElementById('copy-feedback');
+
+      function switchTab(target) {
+        orderConfirmation.classList.add('hidden');
+        copyFeedback.classList.add('hidden');
+
+        if (target === 'leather') {
+          tabLeather.className = 'flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all bg-amber-600 text-white shadow-lg';
+          tabTshirt.className = 'flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:text-white';
+          formLeather.classList.remove('hidden');
+          formTshirt.classList.add('hidden');
+        } else {
+          tabTshirt.className = 'flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all bg-amber-600 text-white shadow-lg';
+          tabLeather.className = 'flex-1 py-3 px-4 rounded-xl text-sm font-semibold transition-all text-slate-300 hover:text-white';
+          formTshirt.classList.remove('hidden');
+          formLeather.classList.add('hidden');
+        }
+      }
+
+      tabLeather.addEventListener('click', () => switchTab('leather'));
+      tabTshirt.addEventListener('click', () => switchTab('tshirt'));
+
+      // Nav links that jump straight to a specific form tab
+      document.querySelectorAll('.order-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          const targetTab = link.getAttribute('data-tab-target');
+          if (targetTab) switchTab(targetTab);
+        });
+      });
+
+      // Quick "Order This Style" buttons from Wallet gallery cards
+      document.querySelectorAll('.quick-order-wallet').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const style = btn.getAttribute('data-select-wallet');
+          const styleSelect = document.getElementById('lw-style');
+          if (styleSelect && style) {
+            styleSelect.value = style;
+          }
+          switchTab('leather');
+          document.getElementById('order-section').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Quick "Order Tee" buttons from T-Shirt gallery cards
+      document.querySelectorAll('.quick-order-tee').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const design = btn.getAttribute('data-select-tee');
+          const designInput = document.getElementById('ts-design');
+          if (designInput && design) {
+            designInput.value = design;
+          }
+          switchTab('tshirt');
+          document.getElementById('order-section').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Helper to show confirmation box and trigger mailto:
+      function handleOrderSubmit(subject, bodyText) {
+        orderSummaryPreview.textContent = `To: ${OWNER_EMAIL}\nSubject: ${subject}\n\n${bodyText}`;
+        orderConfirmation.classList.remove('hidden');
+        copyFeedback.classList.add('hidden');
+        orderConfirmation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        const mailtoLink = `mailto:${encodeURIComponent(OWNER_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+        window.location.href = mailtoLink;
+      }
+
+      // Leather Wallet Form Submit
+      formLeather.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('lw-name').value.trim();
+        const email = document.getElementById('lw-email').value.trim();
+        const phone = document.getElementById('lw-phone').value.trim() || 'Not provided';
+        const qty = document.getElementById('lw-qty').value;
+        const style = document.getElementById('lw-style').value;
+        const color = document.getElementById('lw-color').value;
+        const thread = document.getElementById('lw-thread').value;
+        const hardware = document.getElementById('lw-hardware').value;
+        const notes = document.getElementById('lw-notes').value.trim() || 'None';
+
+        const subject = `ACL Worx Leather Wallet Order - ${style} (${name})`;
+        const body = [
+          'NEW CUSTOM LEATHER WALLET ORDER — ACL WORX',
+          '------------------------------------------',
+          `Customer Name: ${name}`,
+          `Customer Email: ${email}`,
+          `Phone: ${phone}`,
+          '',
+          `Wallet Style: ${style}`,
+          `Quantity: ${qty}`,
+          `Leather Color: ${color}`,
+          `Stitching / Thread Color: ${thread}`,
+          `Hardware Finish: ${hardware}`,
+          '',
+          `Custom Stamping / Initials / Notes:\n${notes}`,
+        ].join('\n');
+
+        handleOrderSubmit(subject, body);
+      });
+
+      // Custom T-Shirt Form Submit
+      formTshirt.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('ts-name').value.trim();
+        const email = document.getElementById('ts-email').value.trim();
+        const phone = document.getElementById('ts-phone').value.trim() || 'Not provided';
+        const qty = document.getElementById('ts-qty').value;
+        const design = document.getElementById('ts-design').value.trim();
+        const color = document.getElementById('ts-color').value;
+        const size = document.getElementById('ts-size').value;
+        const fit = document.getElementById('ts-fit').value;
+        const placement = document.getElementById('ts-placement').value;
+        const notes = document.getElementById('ts-notes').value.trim() || 'None';
+
+        const subject = `ACL Worx Custom T-Shirt Order - ${design} (${name})`;
+        const body = [
+          'NEW CUSTOM T-SHIRT ORDER — ACL WORX',
+          '------------------------------------',
+          `Customer Name: ${name}`,
+          `Customer Email: ${email}`,
+          `Phone: ${phone}`,
+          '',
+          `Design Name / Description: ${design}`,
+          `Quantity: ${qty}`,
+          `Shirt Color: ${color}`,
+          `Shirt Size: ${size}`,
+          `Fit / Material Preference: ${fit}`,
+          `Print Placement: ${placement}`,
+          '',
+          `Additional Notes / Custom Text:\n${notes}`,
+        ].join('\n');
+
+        handleOrderSubmit(subject, body);
+      });
+
+      // Copy Order Summary Button (using document.execCommand for reliable iframe compatibility)
+      const copyBtn = document.getElementById('copy-summary-btn');
+      copyBtn.addEventListener('click', () => {
+        try {
+          const tempTextarea = document.createElement('textarea');
+          tempTextarea.value = orderSummaryPreview.textContent;
+          tempTextarea.style.position = 'fixed';
+          tempTextarea.style.opacity = '0';
+          document.body.appendChild(tempTextarea);
+          tempTextarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempTextarea);
+
+          copyFeedback.classList.remove('hidden');
+          setTimeout(() => copyFeedback.classList.add('hidden'), 3000);
+        } catch (err) {
+          console.error('Copy failed:', err);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
